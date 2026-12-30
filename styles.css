@@ -25,3 +25,45 @@ input,select{width:100%;font-size:16px;padding:13px 14px;border-radius:11px;bord
 @media(min-width:760px){main{padding-left:22px;padding-right:22px}header{padding-left:22px;padding-right:22px}nav{max-width:720px;left:50%;transform:translateX(-50%);border:1px solid var(--b);border-bottom:0;border-radius:16px 16px 0 0;padding-left:8px;padding-right:8px}nav button{flex:1 1 auto}}
 .checkline{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0 6px;border:1px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);font-size:14px;font-weight:650}
 .checkline input{width:21px;height:21px;min-width:21px;margin:0;accent-color:var(--p)}
+
+
+/* v42 — renovación exclusivamente estética inspirada en la referencia */
+:root{
+  color-scheme:light;
+  --bg:#edf4ef;--c:#fffefa;--t:#18382e;--m:#718078;
+  --p:#397b63;--g:#43866a;--r:#c66a62;--b:#dce7df;
+  --sh:0 5px 18px rgba(29,67,51,.055)
+}
+:root[data-t=dark]{
+  color-scheme:dark;--bg:#111c18;--c:#1b2a23;--t:#edf4ee;--m:#a2b0a6;
+  --p:#79ad91;--g:#82bd99;--r:#ee9187;--b:#304239;--sh:0 5px 18px rgba(0,0,0,.14)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-t=light]){color-scheme:dark;--bg:#111c18;--c:#1b2a23;--t:#edf4ee;--m:#a2b0a6;--p:#79ad91;--g:#82bd99;--r:#ee9187;--b:#304239;--sh:0 5px 18px rgba(0,0,0,.14)}
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg)}
+header{padding-top:20px;padding-bottom:15px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--t);letter-spacing:-.45px}
+h1{font-size:27px;font-weight:700}
+h2{font-size:21px;font-weight:700;margin-top:25px}
+h3{font-size:22px;font-weight:700}
+.card{border:1px solid color-mix(in srgb,var(--b) 72%,transparent);border-radius:19px;padding:17px;background:var(--c);box-shadow:var(--sh)}
+.hero{background:linear-gradient(145deg,#255d49,#397b63);border-radius:22px;padding:22px 20px;box-shadow:0 8px 22px rgba(35,91,67,.13)}
+.hero b{font-family:Georgia,"Times New Roman",serif;font-size:35px;font-weight:700;letter-spacing:-.7px}
+.hero small{color:#d8e9de}
+.grid{gap:10px}
+.grid .card{border-radius:17px}
+nav{background:color-mix(in srgb,var(--c) 94%,transparent);border-top:1px solid var(--b);box-shadow:0 -5px 20px rgba(32,68,51,.045);padding-top:9px}
+nav button{border-radius:13px;font-weight:600}
+nav .on{background:#e5f0e8;color:#2d6b50}
+:root[data-t=dark] nav .on{background:#294536;color:#b6dec2}
+#fab{border-radius:18px;background:#397b63;box-shadow:0 7px 18px rgba(36,93,68,.25)}
+.ic{border-radius:14px;background:var(--c);border-color:var(--b)}
+input,select{border-radius:13px;background:color-mix(in srgb,var(--bg) 58%,var(--c));border-color:var(--b)}
+.btn{border-radius:14px;background:#397b63}
+.btn.sec{background:var(--bg)}
+.seg{border-radius:13px}
+.seg button{border-radius:10px}
+.dot{border-radius:13px}
+#sheet{border-radius:25px 25px 0 0}
+.checkline{border-radius:14px}
