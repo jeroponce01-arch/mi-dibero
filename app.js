@@ -78,7 +78,7 @@ return `<div class="hero"><small>Saldo disponible en SUBE</small><b>${f(subeBala
 <div class="card"><b>Historial de cargas</b>${loads.length?loads.map(t=>`<div class="row"><div class="fl"><b>${fd(t.date||today())}</b><small>${esc(t.desc||'Carga SUBE')} · ${esc(nm(S.accounts,t.acc))}</small></div><b class="g">+${f(netAmt(t))}</b></div>`).join(''):'<small>Todavía no registraste cargas.</small>'}</div>`};
 
 views.home=()=>{const m=mk0(),inc=sumM(m,'ingreso'),exp=sumM(m,'gasto'),rem=S.budget?S.budget-exp:null;
-return `<div class="hero"><small>Saldo total</small><b>${f(totBal())}</b></div>${monthlyReportCard()}
+return `<div class="hero"><small>Dinero total (billeteras + ahorros)</small><b>${f(totBal()+totalSavings())}</b></div>${monthlyReportCard()}
 <div class="grid">${S.accounts.map(a=>`<div class="card"><small>${esc(a.name)}</small><b>${f(bal(a.id))}</b></div>`).join('')}</div>
 <div class="grid"><div class="card"><small>Ingresos del mes</small><b class="g">${f(inc)}</b></div><div class="card"><small>Gastos del mes</small><b class="r">${f(exp)}</b></div>
 <div class="card"><small>Total de ahorros</small><b>${f(totalSavings())}</b></div><div class="card"><small>Presupuesto restante</small><b class="${rem<0?'r':''}">${rem===null?'Sin definir':f(rem)}</b></div></div>
